@@ -1,0 +1,7 @@
+{
+  "created_at": "2026-12-23T15:45:57Z",
+  "description": "First independent signed beta for Twitch 32.5.0 on Android.\n\n- Share the saved patch or a Morphe source link from **About this patch → Connections and log → Share ObsidianTV**.\n- Review the latest recording at the top of a saved log. The summary counts video playlist samples, backup checks, countdowns and backup render events separately.\n- Open a blank issue in the ObsidianTV project. Review the report before sending it separately.\n- Verify releases with the ObsidianTV signing key. Morphe Manager handles patch source updates.\n\nPlayback and refresh behavior carry over from the 0.1.13 test build. Stream interruptions and quality changes remain possible.",
+  "download_url": "https://github.com/Nathaniel3890/ObsidianTV/releases/download/v2.0.0/ObsidianTV-2.0.0.mpp",
+  "version": "2.0.0",
+  "public_key": "KrUgWsCsR3hCXG6rFP4YSr7cxa/qqcYFD4eAx6u3oro="
+}

@@ -1,0 +1,142 @@
+# Changelog
+
+## 1.5.3 (2026-12-19)
+
+### New Features
+
+- **Faster ad avoidance and automatic quality recovery:** Check ad-free stream sources at the same time instead of one by one, without sending Android device details on fallback requests. If a lower-resolution stream takes over first to skip an ad right away, playback switches up to full quality automatically during the break as soon as a full-resolution stream is ready.
+- **Audio and side-banner ads over live streams:** Block audio ads and shrunk-video banner ads that play over live streams while "Cover ads in the stream" is on, except on channels you support.
+
+### Bug Fixes
+
+- **Stream ads:** Fixed ads still showing up right after opening a stream when an ad-free stream became ready a moment later, fixed ad-free streams dropping back to the ad mid-break, and kept optional ad-free proxies from being skipped after a slow check.
+
+## 1.5.2 (2026-12-18)
+
+### Bug Fixes
+
+- **Live captions:** Turning live captions off from the player menu now stays off when switching to another stream or restarting the app, until you turn it back on from the player menu or ViolaTV Settings. The menu row now reads "Live captions: Off" and hides "Transcribe last 30s" immediately while off.
+
+## 1.5.1 (2026-12-18)
+
+### New Features
+
+- **Custom ad-free proxy compatibility:** Accept `$channel`, `${channel}`, `[channel]`, `%s`, and bare hostnames (without `https://`) in custom proxy URLs, support multiple URLs (one per line, tried in order), show live URL validation in settings, and try custom URLs before direct fallbacks during ad breaks.
+- **Additional ad-avoidance profiles and VOD ad blocking:** Add iOS, PS5, and PiP backup stream profiles with multi-session warming, and block `amazon-adsystem.com` ad requests alongside Twitch's ad server.
+
+### Bug Fixes
+
+- **Stream ads and playback controls:** Prevent empty or ended backup playlists from showing "The broadcast has ended" during ad-break switches, keep player controls unlocked after mid-pod rescues across multi-ad pods, preserve ad cover cues if a backup drops mid-break, and isolate per-channel ad state across players.
+
+## 1.5.0 (2026-12-17)
+
+### New Features
+
+- **Live captions and translation:** Transcribe live streams on your phone with a local model (downloaded once in settings, no account or API key, audio stays on your phone) or with Deepgram or OpenAI. Rolling two-line captions can also be translated automatically, and the player menu adds "Transcribe last 30s".
+- **Ad-free proxy only during ads:** Run the optional ad-free proxy only when an ad can't be avoided directly, keeping normal playback direct from Twitch. Uses Luminous Asia by default, switches to another preset if one fails, and adds a shortcut to the proxy setting while an ad is hidden.
+
+### Bug Fixes
+
+- **Stream ads:** Try all ad-free stream sources before falling back, end ad waits early once an ad-free stream is ready, and keep unavoidable ads muted and hidden in the floating mini-player too.
+
+### Updated App Support
+
+- **Twitch:** Supports `32.5.0` and `32.4.0`, with every feature working on both (`32.3.0` is no longer in the supported list).
+
+## 1.4.1 (2026-12-13)
+
+### New Features
+
+- **Use the camera cutout area in landscape:** Remove the black bar beside the camera cutout in landscape streams, including when chat sits next to the video, without cropping the picture.
+
+### Updated App Support
+
+- **Twitch:** Supports `32.4.0` and `32.3.0`, with every feature working on both.
+
+## 1.4.0 (2026-12-13)
+
+### New Features
+
+- **Danmaku:** Pick a custom text color (with an automatic white outline on dark colors), filter danmaku to text-only or emote-only messages, and translate danmaku automatically while keeping emotes intact.
+
+### Updated App Support
+
+- **Twitch:** Add support for `32.4.0` alongside `32.3.0`, with every feature working on both. `32.2.0` is no longer in the declared versions (ViolaTV supports the latest Twitch and the one before it).
+
+## 1.3.0 (2026-12-10)
+
+### New Features
+
+- **Audio and playback:** Even out loud and quiet parts, and remember volume and playback speed per channel.
+- **Data and weak networks:** Switch to audio only on mobile data or when the phone is placed face down, and fall back to audio only when a weak connection stalls.
+- **Videos:** Keep your place when the connection drops, skip muted sections, and hide video length and the seek bar.
+- **Browsing and controls:** Stop previews and clips from playing by themselves, close the player on Back, and show a channel's usual stream length beside the live timer.
+
+### Updated App Support
+
+- **Twitch:** Supports `32.3.0` and `32.2.0`, with every feature working on both.
+
+## 1.2.0 (2026-12-08)
+
+### New Features
+
+- **Translate chat:** Translate live chat messages on long-press or automatically, using Google Translate by default (no account needed), or on-device translation, DeepL, or MyMemory. Pick from five display formats with a preview in settings, and long-press a replaced message to switch back to the original.
+- **Search and history:** Search recent chat messages with the same look as live chat, or load messages sent just before you joined.
+- **Follow the conversation:** Pin the streamer's messages in a bar, gather reactions into a top strip in fast chats, and keep personal notes on chatters.
+- **Chat reading:** Highlight mentions, show full replies or hide reply headers, hide watch streak pop-ups and celebrations, resize emotes, badges, and GIFs, and keep the keyboard open after sending.
+- **Hide Follow button:** Hide the Follow button above chat.
+
+### Bug Fixes
+
+- **App name and icon:** Keep the ViolaTV icon throughout startup.
+- **Hide Twitch promotions:** Also hide the Try Ad-Free button on the new profile screen.
+- **Separate app:** Fix hide switches when installed alongside the official Twitch app.
+
+### Updated App Support
+
+- **Twitch:** Supports `32.3.0` and `32.2.0`, with every feature working on both.
+
+## 1.1.1 (2026-12-06)
+
+### Updated App Support
+
+- **Twitch:** Add support for `32.3.0` alongside `32.2.0`, with every feature working on both. `32.1.0` is no longer in the declared versions (ViolaTV supports the latest Twitch and the one before it).
+
+## 1.1.0 (2026-12-06)
+
+### New Features
+
+- **Ways to start:** Three rows at the top of settings turn several features on in one tap (Quiet watching, Save data and battery, and Enjoy chat), with Undo putting back only what the tap changed.
+- **Look:** Calmer dark theme with Inter type across newer screens and buttons, readable chat names, stream color tinting around the screen, and player tools placed by the chat box.
+- **Ads:** Watch ads on channels you support, and hide the ad notice under the video while ads are avoided.
+- **Third-party emotes:** Animated 7TV emotes move, and zero-width emotes layer onto the emote before them.
+- **Danmaku:** Keep a strip at the top or bottom of the picture clear for scores or subtitles.
+- **Player:** Sleep timer can stop at the end of a video and fades out over the last minute. Mute in player settings presses Twitch's own mute button.
+- **Home and layout:** Sort followed live channels, hide channels and categories from recommendations, tidy up Continue Watching, open channels from the app icon, get notifications when picked channels are worth watching plus a morning card of last night's streams, hide bits above chat and paid promotion banners, and stop Twitch's own vibrations.
+- **Privacy:** Stop Comscore, Nielsen measurement pings, Sprig surveys, and sharing watch activity with Google; fetch experiments only at start; stop the freeze watchdog from waking the app every 5 seconds.
+- **ViolaTV itself:** Feature health and notification check at the top of settings, a quiet update notice, stop over-the-air screen swaps, and full support for large fonts and TalkBack.
+
+### Bug Fixes
+
+- **Hide switches:** Also hide profile Turbo and Bits offers, gift leaderboards above chat, and post-signup Turbo offers, and restore them when turned off.
+- **Sleep timer:** Keep accurate time if the phone's clock changes.
+- **Landscape gestures:** Keep side drags inside the player area.
+- **Third-party emotes:** Fetch emote images only over HTTPS from the hosts listed in the README.
+
+### Updated App Support
+
+- **Twitch:** Supports `32.2.0` and `32.1.0` (without "Don't wait long at the start screen" and "Start videos at a set quality" on `32.1.0`).
+
+## 1.0.0 (2026-11-28)
+
+### New Features
+
+- **Ads:** Stop in-app video and display ads, and replace ads stitched into a stream with an ad-free copy (or mute and cover the ad when none is available).
+- **Danmaku:** Fly live chat and video chat replay across the player, with a toggle button in the player.
+- **Chat, emotes, player, rewards, layout, and privacy:** Initial release of ViolaTV's core feature set.
+- **Problem reporting:** Open a pre-filled GitHub report from settings with versions, settings, and log, plus an optional 30-minute detailed log.
+- **Separate app and App name and icon:** Optional patches to install alongside the official Twitch app with ViolaTV's name and icon.
+
+### Updated App Support
+
+- **Twitch:** First public release, for `32.2.0`.

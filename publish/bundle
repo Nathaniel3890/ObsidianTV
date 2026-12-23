@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+echo '7d6a28a58bd772f80646f6c4aa3bf5fae7836ded0702705750a5bd5d6144b583  desktop.jar' | sha256sum -c --status
+echo '01f5a92ac19bb2b3bf85e295a68f2c73c264369109158b566ce9b490af982948  lib/ecj.jar' | sha256sum -c --status
+mkdir -p build/release
+java -jar lib/ecj.jar -nowarn -proc:none -source 21 -target 21 -classpath desktop.jar -d build/release publish/BundleTool.java
+java -cp build/release:desktop.jar BundleTool "$@"

@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-19T14:18:00",
+  "description": "### New Features\n\n- **Faster ad avoidance and automatic quality recovery:** Check ad-free stream sources at the same time instead of one by one, without sending Android device details on fallback requests. If a lower-resolution stream takes over first to skip an ad right away, playback switches up to full quality automatically during the break as soon as a full-resolution stream is ready.\n- **Audio and side-banner ads over live streams:** Block audio ads and shrunk-video banner ads that play over live streams while \"Cover ads in the stream\" is on, except on channels you support.\n\n### Bug Fixes\n\n- **Stream ads:** Fixed ads still showing up right after opening a stream when an ad-free stream became ready a moment later, fixed ad-free streams dropping back to the ad mid-break, and kept optional ad-free proxies from being skipped after a slow check.",
+  "download_url": "https://github.com/sabopura/violatv-morphe-patches/releases/download/v1.5.3/violatv-morphe-patches-1.5.3.mpp",
+  "signature_download_url": "",
+  "version": "1.5.3",
+  "public_key": "trIQhoyDoEaDDrsAciT3/+6hO3KJ6dyX/2PUZKBhQ68="
+}

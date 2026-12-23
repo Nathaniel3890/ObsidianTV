@@ -1,0 +1,10 @@
+set -e
+mkdir -p lib
+base=https://repo.maven.apache.org/maven2
+for path in org/smali/{baksmali,smali,dexlib2,util}/2.5.2/PLACE-2.5.2.jar com/google/guava/guava/27.1-android/guava-27.1-android.jar com/beust/jcommander/1.64/jcommander-1.64.jar org/antlr/{antlr,antlr-runtime}/3.5.2/PLACE-3.5.2.jar org/antlr/stringtemplate/3.2.1/stringtemplate-3.2.1.jar org/eclipse/jdt/ecj/3.39.0/ecj-3.39.0.jar com/google/android/android/4.1.1.4/android-4.1.1.4.jar; do
+a=$(basename $(dirname $(dirname $path))); path=${path/PLACE/$a}
+curl -fsSL --retry 1 $base/$path -o lib/$a.jar &
+done
+curl -fsSL https://dl.google.com/dl/android/maven2/com/android/tools/r8/8.6.27/r8-8.6.27.jar -o lib/r8.jar &
+wait; ls -lh lib
+curl -fsSL https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.8/asm-9.8.jar -o lib/asm.jar

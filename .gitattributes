@@ -1,0 +1,7 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.mpp binary
+*.png binary
+*.jar binary
+*.so binary
