@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="50" viewBox="0 0 166 50" role="img" aria-label="Download .mpp">
+  <rect x="1" y="3" width="164" height="44" rx="13" fill="#1e1834" stroke="#896eba"/>
+  <path d="M26 16v11m-5-5 5 5 5-5m-13 7v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="#ccbcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="44" y="30" font-family="Inter,Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#faf8ff" textLength="106" lengthAdjust="spacingAndGlyphs">Download .mpp</text>
+</svg>
