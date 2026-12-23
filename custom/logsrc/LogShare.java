@@ -42,10 +42,10 @@ public final class LogShare implements View.OnClickListener,DialogInterface.OnCl
         }catch(RuntimeException bad){fail(host);}
     }
     static String text(boolean link){
-        return "ObsidianTV "+LogRelease.VERSION+" for Twitch 32.5.0 (3205006)\n"+
+        return "ObsidianTV "+LogRelease.VERSION+" for Twitch 32.6.0_BETA (13206001) or 32.5.0 (3205006)\n"+
             (link?"Add the patch source in Morphe Manager\n"+LogRelease.ADD+"\n":
             "Save the .mpp file, then open Morphe Manager → Sources → + → Local and select it.\n")+
-            "Patch an original Twitch 32.5.0 bundle with the default ObsidianTV groups.\n"+
+            "Enable Experimental app versions for the beta. Patch an original Twitch bundle with the default ObsidianTV groups.\n"+
             "Source and license\n"+LogRelease.SOURCE;
     }
     static void send(Activity a,Uri file){

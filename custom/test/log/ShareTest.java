@@ -29,6 +29,7 @@ public class ShareTest {
         s.onClick(null);ok(AlertDialog.Builder.current.options.length==2);
         s.onClick(null,1);
         ok(a.last.text.contains("https://morphe.software/add-source?github=Nathaniel3890/ObsidianTV&name=ObsidianTV&app=tv.twitch.android.app"));
+        ok(a.last.text.contains("32.6.0_BETA (13206001)") && a.last.text.contains("32.5.0 (3205006)"));
         ok(a.last.file==null && a.last.clip==null && a.last.flags==0 && a.last.text.contains("/tree/v"+v));
         s.onClick(null,0);ok(a.last.action.equals("android.intent.action.OPEN_DOCUMENT"));
         a.resolver.input=current;

@@ -27,7 +27,7 @@ with zipfile.ZipFile('base.mpp') as base,zipfile.ZipFile(FILE,'w') as z:
         elif n=='extensions/extension.mpe':data=P('build/player.dex').read_bytes()
         elif n.endswith('.class') and (P('build/jvm')/n).is_file():data=(P('build/jvm')/n).read_bytes()
         write(n,data)
-    for cls in ('danmaku/RefreshLayout','ads/LiveOpeningPatch'):
+    for cls in ('BetaTarget','danmaku/RefreshLayout','ads/LiveOpeningPatch'):
         n='io/github/sabopura/violatv/'+cls+'.class'
         write(n,(P('build/bin')/n).read_bytes())
     for n in ['LICENSE','NOTICE']:write('META-INF/'+n, P('obs',n).read_bytes())

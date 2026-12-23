@@ -24,7 +24,7 @@ bash publish/bundle verify "dist/$file" morphe-signing.pub
 
 ## Optional integration check
 
-Supply an original Twitch 32.5.0 APKM as original.apkm. These commands produce an unsigned ARM64 test APK and inspect the compiled integration. Keep the APK, inputs, test report and user logs out of the repository.
+Run once with Twitch 32.5.0 (3205006) and once with 32.6.0_BETA (13206001). Supply each original ARM64 APKM as original.apkm in turn and keep separate output files. These commands produce an unsigned ARM64 test APK and inspect the compiled integration. Keep the APK, inputs, test report and user logs out of the repository.
 
 ```sh
 file="ObsidianTV-$(cat VERSION).mpp"

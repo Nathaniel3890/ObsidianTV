@@ -26,6 +26,9 @@ for p in patches:
     for option in p['options']:
         value=str(option['default']).lower() if isinstance(option['default'],bool) else option['default']
         assert 'Default: '+value+'\n' in part
+    for c in p['compatiblePackages']:
+        c['targets'].insert(0, dict(c['targets'][0],version="32.6.0_BETA",isExperimental=True,
+            description="Tested on ARM64 build 13206001. Select 32.5.0 for stable Twitch."))
     assert all(t['version'] in part for c in p['compatiblePackages'] for t in c['targets'])
 data('patches-list.json',{'version':VERSION,'patches':patches})
 notes=P('CHANGELOG.md').read_text().split('## ')[1].split('\n',1)[1].strip()

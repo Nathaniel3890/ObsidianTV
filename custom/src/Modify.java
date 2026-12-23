@@ -10,6 +10,14 @@ public class Modify implements Opcodes {
             cr.accept(new ClassVisitor(ASM9,cw){
                 public MethodVisitor visitMethod(int a,String n,String d,String s,String[] x){
                     return new MethodVisitor(ASM9,super.visitMethod(a,n,d,s,x)){
+                        public void visitTypeInsn(int op,String type){
+                            super.visitTypeInsn(op,type);
+                            if(path.endsWith("/CoreKt.class") && n.equals("<clinit>") &&
+                                    op==CHECKCAST && type.equals("java/util/List")){
+                                super.visitInsn(DUP);
+                                super.visitMethodInsn(INVOKESTATIC,"io/github/sabopura/violatv/BetaTarget","add","(Ljava/util/List;)V",false);
+                            }
+                        }
                         public void visitInsn(int code){
                             if(code==ARETURN && path.endsWith("/ads/AdsKt.class") && n.equals("adsPatch$lambda$0$0") &&
                                 d.equals("(Lapp/morphe/patcher/patch/BytecodePatchContext;)Lkotlin/Unit;")){

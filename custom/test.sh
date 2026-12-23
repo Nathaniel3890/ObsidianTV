@@ -24,7 +24,8 @@ java -cp build/mock-ui:build/tests:build/bin io.github.sabopura.violatv.ads.Over
 java -cp build/mock-ui:build/tests:build/bin io.github.sabopura.violatv.ads.ScreenTest
 java -cp build/mock-ui:build/tests:build/bin io.github.sabopura.violatv.ads.WindowTest
 python3 -I obs/gates/namespace.py "$file"
-java -jar desktop.jar list-patches --patches "$file" -opv >report.txt
+java -jar desktop.jar list-patches --patches "$file" -opv >build/stable-report.txt
+java -jar desktop.jar list-patches --patches "$file" -opvx >report.txt
 grep -E 'Name: ObsidianTV|Default: .*bsidian' report.txt
 python3 custom/check.py
 bash custom/logtests.sh

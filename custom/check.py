@@ -53,7 +53,19 @@ for method in ['choose','follow','end']:
 for sig in re.findall('Quality;->(\\S+)',calls):
     assert any(l.startswith('.method public static ') and l.endswith(' '+sig) for l in defs(base+'ads/Quality')),sig
 assert '->setOnLongClickListener' in (where/base/'playback/RefreshButton.smali').read_text()
-assert '32.5.0' in report
+stable_report=Path('build/stable-report.txt').read_text()
+assert '32.6.0_BETA' not in stable_report
+for listing in (report,stable_report):
+    assert listing.count('32.5.0')==listing.count('32.4.0')==12
+assert report.count('32.6.0_BETA')==12
+assert (Path('build/classes')/base/'CoreKt.smali').read_text().count('BetaTarget;->add(')==1
+with ZipFile(FILE) as z:
+    for n in ('classes.dex',base+'BetaTarget.class'):
+        assert b'32.6.0_BETA' in z.read(n)
+    for n in ('classes.dex',base+'ads/LiveOpeningPatch.class'):
+        for owner in (b'Lay3;',b'Lzb0;',b'Lq5o;',b'Lnx3;',b'Lrb0;',b'Ln3o;'):
+            assert owner in z.read(n)
+print('PASS: beta opt-in across all 12 groups, stable targets retained, both hook maps in Android and desktop.')
 with ZipFile(FILE) as z:
     assert ('Version: '+VERSION) in z.read('META-INF/MANIFEST.MF').decode()
     assert VERSION.encode() in z.read('extensions/extension.mpe')

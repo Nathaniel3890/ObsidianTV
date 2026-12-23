@@ -69,5 +69,5 @@ The codes below summarize recent activity and can include other player sessions.
 | R6 | Backup playlist unusable, stale, empty or ended |
 | R7 | Backup playlist selected recently. Actual rendering still needs confirmation |
 
-To isolate a regression, switch off either playback checkbox and reopen the stream. To roll back the whole patch, repatch a fresh original 32.5.0 bundle with the previous .mpp and the same signing key.
+To isolate a regression, switch off either playback checkbox and reopen the stream. To roll back the patch on stable Twitch, repatch a fresh original 32.5.0 bundle with the previous .mpp and the same signing key. The beta uses a higher Android version code. Returning from the beta to stable may require uninstalling the beta and losing its local data.
 

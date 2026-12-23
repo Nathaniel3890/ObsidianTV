@@ -1,4 +1,4 @@
-"""Check the exact 3205006 host against a local unsigned test application.
+"""Check one of the two validated ARM64 hosts against a local unsigned test application.
 Usage from source root: python3 custom/phone_check.py original.apkm test.apk test.json
 No application or host code is included with the source."""
 from pathlib import Path as P
@@ -17,22 +17,35 @@ def clean(body):
     return [s.strip() for s in body.splitlines() if s.strip() and not s.strip().startswith('.line ')]
 original,patch,meta=sys.argv[1:]
 record=json.loads(P(meta).read_text())
-assert record['success'] and record['packageVersion']=='32.5.0' and not record['failedPatches']
+assert record['success'] and not record['failedPatches']
+assert record['packageName']=='tv.twitch.android.app' and len(set(record['appliedPatches']))==12
+version=record['packageVersion']
+code,direct,live,preload,enum,portal,query={
+    '32.5.0':('3205006','nx3','n3o','rb0','e180','sp30','q310'),
+    '32.6.0_BETA':('13206001','ay3','q5o','zb0','r680','cl30','m010')
+}[version]
 assert all(item['success'] for item in record['stepResults'])
 assert 'Block ads' in record['appliedPatches'] and 'ObsidianTV' in record['appliedPatches']
-print('PASS: Twitch 32.5.0 ARM64 test package rebuilt with %d groups, zero failed.'%len(record['appliedPatches']))
+print('PASS: Twitch %s ARM64 test package rebuilt with %d groups, zero failed.'%(version,len(record['appliedPatches'])))
 with TemporaryDirectory() as tmp,ZipFile(original) as apkm,ZipFile(patch) as patched:
+    info=json.loads(apkm.read('info.json'))
+    assert info['pname']==record['packageName'] and str(info['versioncode'])==code and info['release_version']==version
+    dex=patched.read('classes7.dex')
+    ledger=json.loads(dex[dex.index(b'{"twitch":"'):].split(b'\x00',1)[0])
+    assert ledger['twitch']==version and not ledger['skipped'] and len(ledger['applied'])==126
+    assert all(ledger['applied'][k] for k in ('ads.stitched','ads.cover','ads.client_video'))
+    print('PASS: build %s, 126 features applied, no skipped features.'%code)
     root=P(tmp)
     assert patched.testzip() is None
     assert any(n.startswith('lib/arm64-v8a/') for n in patched.namelist())
     with ZipFile(BytesIO(apkm.read('base.apk'))) as original:
         ivs='com/amazonaws/ivs/player/'
         apis=decode(original,1,root/'interfaces',[ivs+k for k in ['Player','Player$State','MediaPlayer','MediaPlayer$Builder']])
-        source=decode(original,2,root/'base2',['rb0','n3o','e180','sp30'])
-        source.update(decode(original,6,root/'base6',['nx3','q310']))
-    assert '"mobile_feed"' in source['e180'] and '"mobile_player"' in source['e180']
-    assert 'streamPlaybackAccessToken(' in source['sp30'] and 'streamPlaybackAccessToken(' in source['q310']
-    calls=decode(patched,7,root/'target',['nx3','n3o','rb0','com/amazonaws/ivs/net/ByteBufferConsumer',base+'ads/StreamAds',base+'ads/StitchedAds'])
+        source=decode(original,2,root/'base2',[preload,live,enum,portal])
+        source.update(decode(original,6,root/'base6',[direct,query]))
+    assert '"mobile_feed"' in source[enum] and '"mobile_player"' in source[enum]
+    assert 'streamPlaybackAccessToken(' in source[portal] and 'streamPlaybackAccessToken(' in source[query]
+    calls=decode(patched,7,root/'target',[direct,live,preload,'com/amazonaws/ivs/net/ByteBufferConsumer',base+'ads/StreamAds',base+'ads/StitchedAds'])
     ext=decode(patched,8,root/'ext',[base+n for n in ['ads/QualityOpening','ads/QualityWindow','ads/QualityGate','ads/QualityRetry','playback/RefreshButton','core/Features','ui/SettingsActivity','core/LogWindow','core/Trace','ui/LogPicker','ui/LogPicker$Counter','ui/LogExport','ui/LogSummary','ui/LogShare','ui/LogShare$1','ui/LogShare$1$1']])
     from about_check import check_about,check_logging
     check_about(ext[base+'ui/SettingsActivity'],ext[base+'core/Features'])
@@ -44,12 +57,12 @@ with TemporaryDirectory() as tmp,ZipFile(original) as apkm,ZipFile(patch) as pat
     assert 'standby checks with ads' in ext[base+'ui/LogSummary']
     assert P('VERSION').read_text().strip() in ext[base+'core/Features']
     print('PASS: release identity, single-file share, Morphe link and playback summary found in the patched host.')
-    for name,player,channel,route in [('nx3','v1','v5','direct'),('rb0','v0','p1','preload'),('n3o','p2','p1','live')]:
+    for name,player,channel,route in [(direct,'v1','v5','direct'),(preload,'v0','p1','preload'),(live,'p2','p1','live')]:
         before=clean(source[name]);after=clean(calls[name])
         assert len(before)==len(after)
         diff=[(a,b) for a,b in zip(before,after) if a!=b]
         desc=route+'(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;'
-        assert diff==[('invoke-virtual {'+player+'}, Le180;->toString()Ljava/lang/String;',
+        assert diff==[('invoke-virtual {'+player+'}, L'+enum+';->toString()Ljava/lang/String;',
                        'invoke-static {'+channel+', '+player+'}, L'+base+'ads/QualityOpening;->'+desc)],diff
         assert ('.method public static '+desc) in ext[base+'ads/QualityOpening']
     print('PASS: each of the three native request builders has one changed instruction. Parameter registers match. Companion VOD method preserved.')

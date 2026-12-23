@@ -5,6 +5,13 @@ root=P("build")
 pkg='io/github/sabopura/violatv/'
 ext=root/'extension'/pkg
 patch=root/'classes'/pkg
+# Register the opt-in beta alongside the existing stable targets in Android's DEX.
+shutil.copy(root/'new'/pkg/'BetaTarget.smali',patch)
+core=patch/'CoreKt.smali'
+text=core.read_text()
+cast='    check-cast v8, Ljava/util/List;'
+assert text.count(cast)==1
+core.write_text(text.replace(cast,cast+'\n\n    invoke-static {v8}, L'+pkg+'BetaTarget;->add(Ljava/util/List;)V'))
 for cat,name in [('ads','Profiles'),('playback','RefreshButton'),('danmaku','RefreshLayout')]:
     dest=patch if cat=='danmaku' else ext
     shutil.copy(root/'new'/pkg/cat/(name+'.smali'),dest/cat)
